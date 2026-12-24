@@ -1,0 +1,53 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- .NET Framework 4.8 is part of every Windows 11 (and of Windows 10 since 2019), so nothing has to be installed first
+       and the whole program stays around one megabyte. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>13.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <Prefer32Bit>false</Prefer32Bit>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AssemblyName>KittyTaskbar</AssemblyName>
+    <RootNamespace>KittyTaskbar</RootNamespace>
+    <StartupObject>KittyTaskbar.Program</StartupObject>
+    <Version>1.0.0</Version>
+    <Product>Kitty Taskbar</Product>
+    <AssemblyTitle>Kitty Taskbar</AssemblyTitle>
+    <Company>Kitty Taskbar</Company>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <Deterministic>true</Deterministic>
+    <PathMap>$(MSBuildProjectDirectory)=/src</PathMap>
+    <NoWarn>CS8618;CS8602;CS8604;CS8600;CS8601;CS8603;CS8625</NoWarn>
+    <DefaultItemExcludes>$(DefaultItemExcludes);work/**;final/**;release/**;tools/**;setup/**</DefaultItemExcludes>
+  </PropertyGroup>
+  <!-- Debug = the test build: preview pictures and checks, and it never starts a real bar -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
+    <DefineConstants>$(DefineConstants);KITTY_TEST</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(Configuration)' == 'Debug'">
+    <Reference Include="System.Windows.Forms" />
+  </ItemGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="ManagedShell" Version="0.0.379" />
+    <PackageReference Include="Microsoft.Windows.SDK.Contracts" Version="10.0.19041.2" />
+    <PackageReference Include="PolySharp" Version="1.15.0" PrivateAssets="all" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Resource Include="app.ico" />
+    <None Include="NOTICE" Link="licences/NOTICE.txt" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="licences/*.txt" Link="licences/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

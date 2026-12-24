@@ -1,0 +1,16 @@
+Kitty Taskbar uses these libraries, unchanged:
+
+ManagedShell 0.0.379, https://github.com/cairoshell/ManagedShell
+  Copyright (c) ManagedShell contributors. Apache License 2.0, text in licences/Apache-2.0.txt
+
+System.Data.OleDb, System.Diagnostics.EventLog, System.ServiceProcess.ServiceController, System.Security.Principal.Windows
+  Copyright (c) .NET Foundation and Contributors. MIT License, text in licences/MIT-dotnet.txt
+  https://github.com/dotnet/runtime
+
+PolySharp 1.15.0, only while building: it adds a few small helper types, https://github.com/Sergio0694/PolySharp
+  Copyright (c) Sergio Pedri. MIT License, the same text as in licences/MIT-dotnet.txt
+
+Microsoft.Windows.SDK.Contracts, only while building: the names of functions that Windows itself has
+
+Fonts, sounds and icons of Windows are used where they are installed; none of them is part of this program.
+Mirabelle the kitten and all pictures in this program are original drawings.
